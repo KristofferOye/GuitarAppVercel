@@ -9,9 +9,13 @@ const connection = {
   password: process.env.ADMIN_PASSWORD,
   host: process.env.HOST,
   port: process.env.DB_PORT,
-  dialect: process.env.DIALECT,
-  // dialectmodel: process.env.DIALECTMODEL,
-  dialectmodel: require('mysql2'),
+  dialect: 'mysql',
+  dialectModule: require('mysql2'),
+  dialectOptions: {
+    ssl: {
+      rejectUnauthorized: false
+    }
+  }
 };
 const sequelize = new Sequelize(connection);
 const db = {}
